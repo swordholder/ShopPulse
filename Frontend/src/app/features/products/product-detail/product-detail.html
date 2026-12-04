@@ -1,0 +1,18 @@
+<main style="padding: 2rem; font-family: sans-serif; max-width: 800px; margin: 0 auto;">
+  <a routerLink="/" style="color: #0277bd; text-decoration: none;">&larr; Back to products</a>
+
+  @if (productService.loading()) {
+    <p>Loading product...</p>
+  } @else if (productService.error()) {
+    <p style="color: #d32f2f;">{{ productService.error() }}</p>
+  } @else if (product(); as product) {
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <p>Category: {{ product.category }}</p>
+    <p>In stock: {{ product.stockQuantity }}</p>
+    <p><strong>${{ product.price.toFixed(2) }}</strong></p>
+    <button type="button" (click)="cartService.addToCart(product)">Add to Cart</button>
+  } @else {
+    <p>Product not found.</p>
+  }
+</main>
