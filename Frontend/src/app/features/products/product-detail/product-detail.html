@@ -6,12 +6,21 @@
   } @else if (productService.error()) {
     <p style="color: #d32f2f;">{{ productService.error() }}</p>
   } @else if (product(); as product) {
-    <h1>{{ product.name }}</h1>
-    <p>{{ product.description }}</p>
-    <p>Category: {{ product.category }}</p>
-    <p>In stock: {{ product.stockQuantity }}</p>
-    <p><strong>${{ product.price.toFixed(2) }}</strong></p>
-    <button type="button" (click)="cartService.addToCart(product)">Add to Cart</button>
+    <article style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start;">
+      <img
+        [src]="productService.getImageUrl(product)"
+        [alt]="product.name"
+        style="width: 100%; max-height: 420px; object-fit: contain; background: #f1f5f9; border-radius: 12px;"
+      />
+      <section>
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+        <p>Category: {{ product.category }}</p>
+        <p>In stock: {{ product.stockQuantity }}</p>
+        <p><strong>${{ product.price.toFixed(2) }}</strong></p>
+        <button type="button" (click)="cartService.addToCart(product)">Add to Cart</button>
+      </section>
+    </article>
   } @else {
     <p>Product not found.</p>
   }

@@ -59,4 +59,8 @@ export class ProductService {
       }
     });
   }
+
+  getImageUrl(product: Product): string {
+    return new URL(product.imageUrl, this.apiUrl).toString();
+  }
 }
