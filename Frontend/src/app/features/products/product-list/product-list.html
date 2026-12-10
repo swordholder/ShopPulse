@@ -1,26 +1,27 @@
 <main style="padding: 2rem; font-family: sans-serif; max-width: 1000px; margin: 0 auto;">
   
   <!-- Search & Category Filter Controls -->
-  <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+  <form #filters="ngForm" aria-label="Product filters" style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
     <input
       type="text"
+      name="searchTerm"
       placeholder="Search products..."
-      [value]="productService.searchTerm()"
-      (input)="productService.searchTerm.set($any($event.target).value)"
+      [(ngModel)]="searchTerm"
       style="padding: 0.6rem 1rem; flex: 1; min-width: 220px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;"
     />
 
     <select
-      (change)="productService.selectedCategory.set($any($event.target).value)"
+      name="selectedCategory"
+      [(ngModel)]="selectedCategory"
       style="padding: 0.6rem 1rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; background-color: white;"
     >
       @for (cat of productService.categories(); track cat) {
-        <option [value]="cat" [selected]="cat === productService.selectedCategory()">
+        <option [value]="cat">
           {{ cat }}
         </option>
       }
     </select>
-  </div>
+  </form>
 
   <!-- Loading State -->
   @if (productService.loading()) {
@@ -38,33 +39,10 @@
   @if (!productService.loading() && !productService.error()) {
     <div style="display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
       @for (product of productService.filteredProducts(); track product.id) {
-        <div style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 1.25rem; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-          <a [routerLink]="['/products', product.id]" style="display: block; color: inherit; text-decoration: none;">
-            <img
-              [src]="productService.getImageUrl(product)"
-              [alt]="product.name"
-              style="width: 100%; height: 180px; object-fit: contain; margin-bottom: 1rem;"
-            />
-            <h3 style="margin-top: 0; margin-bottom: 0.5rem; color: #0277bd;">{{ product.name }}</h3>
-            <p style="color: #666; font-size: 0.9rem; line-height: 1.4; margin-bottom: 1rem;">
-              {{ product.description }}
-            </p>
-            <div style="font-weight: bold; font-size: 1.25rem; color: #2e7d32; margin-bottom: 0.5rem;">
-              ${{ product.price }}
-            </div>
-            <div style="font-size: 0.8rem; color: #888; margin-bottom: 1rem;">
-              Category: {{ product.category }} | Stock: {{ product.stockQuantity }}
-            </div>
-          </a>
-
-          <button
-            type="button"
-            (click)="onAddToCart(product)"
-            style="width: 100%; background: #1976d2; color: white; border: none; padding: 0.6rem; border-radius: 4px; font-weight: bold; cursor: pointer; transition: background 0.2s;"
-          >
-            Add to Cart
-          </button>
-        </div>
+        <app-product-card
+          [product]="product"
+          (addToCart)="onAddToCart($event)"
+        ></app-product-card>
       } @empty {
         <p style="grid-column: 1 / -1; text-align: center; color: #777; margin-top: 2rem;">
           No products match your search criteria.
